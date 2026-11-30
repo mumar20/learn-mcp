@@ -1,0 +1,16 @@
+{
+  // Wrangler's settings for this Worker. The schema line gives editor hints.
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // The Worker's name. It becomes the first part of the public address:
+  // https://learn-mcp-step-01.<your-subdomain>.workers.dev
+  "name": "learn-mcp-step-01",
+
+  // The file Wrangler bundles and runs.
+  "main": "src/index.ts",
+
+  // The day this step was created. It fixes which runtime behaviour the Worker
+  // gets. No nodejs_compat flag: Node.js compatibility is on by default for
+  // dates from 2026-08-04.
+  "compatibility_date": "2026-11-30"
+}
