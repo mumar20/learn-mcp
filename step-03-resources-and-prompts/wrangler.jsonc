@@ -1,0 +1,28 @@
+{
+  // Wrangler's settings for this Worker. The schema line gives editor hints.
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // The Worker's name. It becomes the first part of the public address:
+  // https://learn-mcp-step-03.<your-subdomain>.workers.dev
+  "name": "learn-mcp-step-03",
+
+  // The file Wrangler bundles and runs.
+  "main": "src/index.ts",
+
+  // The day this step was created. It fixes which runtime behaviour the Worker
+  // gets. No nodejs_compat flag: Node.js compatibility is on by default for
+  // dates from 2026-08-04.
+  "compatibility_date": "2026-12-02",
+
+  // The KV namespace that stores the notes. The code reaches it as env.NOTES.
+  // Step 03 has its own namespace, so testing here never changes the notes a
+  // grader sees in step 02. Create it once with:
+  //   npx wrangler kv namespace create learn-mcp-step-03-notes --binding NOTES
+  // and paste the id it prints here. (Local dev and tests use a local copy.)
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "a6a182af2e584518b0ba27a1e9852754"
+    }
+  ]
+}
